@@ -1,0 +1,345 @@
+/* Shared styles for all cheatsheets.
+   Screen: comfortable two-column reading. Print: dense three-column A4. */
+
+:root {
+    --bg: #ffffff;
+    --fg: #1c1e21;
+    --muted: #5c6370;
+    --rule: #d7dae0;
+    --rule-soft: #ececf0;
+    --accent: #2f6f4f;
+    --accent-soft: #eaf3ee;
+    --key-bg: #f4f5f7;
+    --key-fg: #14171a;
+    --key-border: #c9ccd3;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #16181c;
+        --fg: #e3e5e9;
+        --muted: #9aa1ad;
+        --rule: #343841;
+        --rule-soft: #24272d;
+        --accent: #6fbf95;
+        --accent-soft: #1d2a23;
+        --key-bg: #23262c;
+        --key-fg: #eef0f3;
+        --key-border: #3d424c;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--sans);
+    line-height: 1.4;
+    color: var(--fg);
+    background: var(--bg);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+    font-size: 15px;
+}
+
+a { color: var(--accent); }
+
+/* ---------- masthead ---------- */
+
+.masthead {
+    border-bottom: 2px solid var(--fg);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+}
+
+.masthead h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+}
+
+.masthead .tagline {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.masthead .tagline a { color: inherit; }
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.toolbar input[type="search"] {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+}
+
+.toolbar input[type="search"]:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+}
+
+.btn {
+    padding: 6px 12px;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.count { color: var(--muted); font-size: .8rem; }
+
+/* ---------- columns ---------- */
+
+.sheet {
+    column-count: 2;
+    column-gap: 30px;
+}
+
+section {
+    break-inside: avoid;
+    margin: 0 0 16px;
+}
+
+section h2 {
+    font-size: .95rem;
+    margin: 0 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid var(--accent);
+    color: var(--accent);
+    letter-spacing: .01em;
+}
+
+section h3 {
+    font-size: .78rem;
+    font-weight: 600;
+    margin: 10px 0 3px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.note {
+    margin: 0 0 6px;
+    font-size: .74rem;
+    color: var(--muted);
+}
+
+.note code, td code {
+    font-family: var(--mono);
+    font-size: .95em;
+}
+
+/* ---------- tables ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 4px;
+    font-size: .76rem;
+    /* Auto layout lets the key column hug its widest chord instead of
+       stranding descriptions behind a wide fixed gutter. */
+    table-layout: auto;
+}
+
+tr { border-bottom: 1px solid var(--rule-soft); }
+tbody tr:last-child { border-bottom: none; }
+
+td {
+    text-align: left;
+    padding: 2.5px 6px 2.5px 0;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+td.k { padding-right: 12px; }
+
+kbd {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .95em;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 0 4px;
+    color: var(--key-fg);
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+kbd + kbd { margin-left: 3px; }
+
+.or { color: var(--muted); font-size: .9em; margin: 0 2px; }
+
+/* Inline emphasis inside descriptions. */
+em { color: var(--muted); font-style: italic; }
+strong { font-weight: 600; }
+
+/* ---------- legend / callout ---------- */
+
+.legend {
+    background: var(--accent-soft);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+.legend table { font-size: .78rem; margin: 0; }
+.legend tr { border-bottom: none; }
+.legend td { padding: 1.5px 6px 1.5px 0; }
+
+/* ---------- index page ---------- */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0 0;
+}
+
+.card {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg);
+}
+
+.card:hover { border-color: var(--accent); }
+
+.card h2 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: var(--accent);
+    border: none;
+    padding: 0;
+}
+
+.card p { margin: 0; font-size: .85rem; color: var(--muted); }
+
+.card .meta { margin-top: 8px; font-size: .72rem; color: var(--muted); }
+
+/* ---------- footer ---------- */
+
+.colophon {
+    margin-top: 28px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: .76rem;
+    color: var(--muted);
+}
+
+/* ---------- search filtering ---------- */
+
+.is-hidden { display: none !important; }
+
+.no-results {
+    display: none;
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.no-results.show { display: block; }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 900px) {
+    body { padding: 16px 14px 48px; font-size: 16px; }
+    .sheet { column-count: 1; }
+    table { font-size: .85rem; }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+    @page { size: A4; margin: 0.55cm 0.5cm 0.6cm; }
+
+    :root {
+        --bg: #fff;
+        --fg: #000;
+        --muted: #444;
+        --rule: #999;
+        --rule-soft: #e4e4e4;
+        --accent: #000;
+        --accent-soft: #f2f2f2;
+        --key-bg: transparent;
+        --key-fg: #000;
+        --key-border: #bbb;
+    }
+
+    body {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        font-size: 8.6pt;
+        line-height: 1.28;
+    }
+
+    .toolbar, .no-results { display: none !important; }
+
+    .masthead { margin-bottom: 8px; padding-bottom: 5px; border-bottom-width: 1.5px; }
+    .masthead h1 { font-size: 15pt; }
+    .masthead .tagline { font-size: 7pt; }
+
+    .sheet { column-count: 3; column-gap: 11px; }
+
+    section { margin: 0 0 8px; break-inside: avoid; }
+    section h2 { font-size: 8.6pt; margin-bottom: 3px; border-bottom-width: 1pt; }
+    section h3 { font-size: 6.8pt; margin: 5px 0 2px; }
+
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+
+    /* Print columns are narrow, so pin the split rather than letting one
+       long chord starve the description column. */
+    table { font-size: 6.4pt; margin-bottom: 2px; }
+    tr { break-inside: avoid; }
+    td { padding: 0.9px 4px 0.9px 0; }
+    td.k { padding-right: 5px; }
+
+    kbd {
+        font-size: 6.2pt;
+        font-weight: 700;
+        padding: 0 1.5px;
+        border-width: 0.4pt;
+        border-bottom-width: 0.4pt;
+        border-radius: 1.5px;
+        /* Never break a chord across lines - "gzEnter" must stay one token.
+           The row wraps between keys instead. */
+        white-space: nowrap;
+    }
+
+    .note { font-size: 6.2pt; margin-bottom: 3px; }
+    .legend { padding: 4px 5px; border-left-width: 2pt; }
+    .legend table { font-size: 6.4pt; }
+
+    .colophon { margin-top: 8px; font-size: 6pt; }
+
+    a { color: inherit; text-decoration: none; }
+}

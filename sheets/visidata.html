@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisiData Cheat Sheet</title>
+<meta name="description" content="A compact, printable VisiData keyboard cheat sheet: navigation, selection, columns, types, aggregators, reshaping, plotting and the command log.">
+<link rel="stylesheet" href="../assets/cheatsheet.css">
+</head>
+<body>
+
+<header class="masthead">
+    <h1>VisiData</h1>
+    <p class="tagline">
+        Keyboard reference for <a href="https://visidata.org">VisiData</a> 3.x &mdash;
+        a terminal multitool for tabular data.
+        Keys verified against the <a href="https://github.com/saulpw/visidata">saulpw/visidata</a> source.
+    </p>
+    <div class="toolbar">
+        <input type="search" id="filter" placeholder="Filter commands&hellip; (press /)" aria-label="Filter commands">
+        <span class="count" id="count"></span>
+        <button class="btn" onclick="window.print()">Print</button>
+        <a class="btn" href="../index.html">All sheets</a>
+    </div>
+</header>
+
+<p class="no-results" id="noresults">No commands match that filter.</p>
+
+<div class="sheet" id="sheet">
+
+<section class="legend">
+    <h2>How to read this sheet</h2>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>F</kbd></td><td>Capitals mean Shift. <kbd>F</kbd> is Shift+F.</td></tr>
+        <tr><td class="k"><kbd>g</kbd> prefix</td><td><strong>Global.</strong> Same command, but over <em>all</em> rows/columns &mdash; or over the <em>selected</em> rows.</td></tr>
+        <tr><td class="k"><kbd>z</kbd> prefix</td><td><strong>Narrow.</strong> A variant: one cell instead of a row, or prompts for input.</td></tr>
+        <tr><td class="k"><kbd>gz</kbd> prefix</td><td>Both at once: e.g. cells of a column, for selected rows.</td></tr>
+    </table>
+    <p class="note">
+        So <kbd>d</kbd> deletes the current row, <kbd>gd</kbd> deletes selected rows,
+        <kbd>zd</kbd> blanks the current cell, and <kbd>gzd</kbd> blanks that column in selected rows.
+        Forgot a key? <kbd>Space</kbd> runs any command by name.
+    </p>
+</section>
+
+<section>
+    <h2>Start &amp; stop</h2>
+    <table class="wide-keys">
+        <tr><td class="k"><kbd>vd</kbd> <em>file</em></td><td>open a file, URL, or <kbd>-</kbd> for stdin</td></tr>
+        <tr><td class="k"><kbd>vd</kbd></td><td>open the current directory as a sheet</td></tr>
+        <tr><td class="k"><kbd>-f</kbd> <em>filetype</em></td><td>force loader instead of using the extension</td></tr>
+        <tr><td class="k"><kbd>-d</kbd> <em>delim</em></td><td>field delimiter for tsv/usv</td></tr>
+        <tr><td class="k"><kbd>-o</kbd> <em>file</em></td><td>save the final visible sheet on exit</td></tr>
+        <tr><td class="k"><kbd>-of</kbd> <em>filetype</em></td><td>saver to use for <kbd>-o</kbd></td></tr>
+        <tr><td class="k"><kbd>-p</kbd> <em>cmdlog</em></td><td>replay a saved cmdlog</td></tr>
+        <tr><td class="k"><kbd>-b</kbd></td><td>batch mode: replay with no interface</td></tr>
+        <tr><td class="k"><kbd>-y</kbd></td><td>auto-accept every confirmation</td></tr>
+        <tr><td class="k"><kbd>-N</kbd></td><td>skip <kbd>.visidatarc</kbd> and plugins</td></tr>
+        <tr><td class="k"><kbd>--guides</kbd></td><td>open the guide index</td></tr>
+        <tr><td class="k"><kbd>+</kbd><em>sheet:col:row</em></td><td>start with the cursor already placed</td></tr>
+    </table>
+    <h3>Quitting</h3>
+    <table>
+        <tr><td class="k"><kbd>q</kbd></td><td>close current sheet</td></tr>
+        <tr><td class="k"><kbd>Q</kbd></td><td>close current sheet and free its memory</td></tr>
+        <tr><td class="k"><kbd>gq</kbd></td><td>quit all sheets (clean exit)</td></tr>
+        <tr><td class="k"><kbd>Ctrl+Q</kbd></td><td>abort immediately, printing the last error</td></tr>
+        <tr><td class="k"><kbd>gU</kbd></td><td>reopen the most recently closed sheet</td></tr>
+        <tr><td class="k"><kbd>Ctrl+C</kbd></td><td>cancel threads loading this sheet</td></tr>
+        <tr><td class="k"><kbd>gCtrl+C</kbd></td><td>cancel every running thread</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Moving around</h2>
+    <table>
+        <tr><td class="k"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <span class="or">/</span> arrows</td><td>left, down, up, right</td></tr>
+        <tr><td class="k"><kbd>gg</kbd> <span class="or">/</span> <kbd>Home</kbd></td><td>first row</td></tr>
+        <tr><td class="k"><kbd>G</kbd> <span class="or">/</span> <kbd>End</kbd></td><td>last row</td></tr>
+        <tr><td class="k"><kbd>gh</kbd> <span class="or">/</span> <kbd>gl</kbd></td><td>leftmost / rightmost column</td></tr>
+        <tr><td class="k"><kbd>Ctrl+B</kbd> <span class="or">/</span> <kbd>Ctrl+F</kbd></td><td>page up / page down</td></tr>
+        <tr><td class="k"><kbd>Ctrl+Left</kbd> <span class="or">/</span> <kbd>Ctrl+Right</kbd></td><td>scroll one page left / right</td></tr>
+        <tr><td class="k"><kbd>zr</kbd> <span class="or">/</span> <kbd>zc</kbd></td><td>go to row / column by number (0-based)</td></tr>
+        <tr><td class="k"><kbd>c</kbd></td><td>go to next column whose <strong>name</strong> matches a regex</td></tr>
+        <tr><td class="k"><kbd>zz</kbd></td><td>scroll current row to the middle of the screen</td></tr>
+        <tr><td class="k"><kbd>zj</kbd> <kbd>zk</kbd> <kbd>zh</kbd> <kbd>zl</kbd></td><td>scroll <em>within</em> a tall/wide cell</td></tr>
+        <tr><td class="k"><kbd>Ctrl+L</kbd></td><td>redraw the screen</td></tr>
+    </table>
+    <h3>Jump by value</h3>
+    <table>
+        <tr><td class="k"><kbd>&lt;</kbd> <span class="or">/</span> <kbd>&gt;</kbd></td><td>previous / next distinct value in this column</td></tr>
+        <tr><td class="k"><kbd>z&lt;</kbd> <span class="or">/</span> <kbd>z&gt;</kbd></td><td>previous / next <strong>null</strong> in this column</td></tr>
+        <tr><td class="k"><kbd>{</kbd> <span class="or">/</span> <kbd>}</kbd></td><td>previous / next <strong>selected</strong> row</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Searching</h2>
+    <table>
+        <tr><td class="k"><kbd>/</kbd> <span class="or">/</span> <kbd>?</kbd></td><td>regex search this column, forward / back</td></tr>
+        <tr><td class="k"><kbd>g/</kbd> <span class="or">/</span> <kbd>g?</kbd></td><td>regex search <em>all</em> visible columns</td></tr>
+        <tr><td class="k"><kbd>z/</kbd> <span class="or">/</span> <kbd>z?</kbd></td><td>search by Python expression</td></tr>
+        <tr><td class="k"><kbd>r</kbd></td><td>go to next row whose <strong>key</strong> matches a regex</td></tr>
+        <tr><td class="k"><kbd>n</kbd> <span class="or">/</span> <kbd>N</kbd></td><td>next / previous match</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Selecting rows</h2>
+    <p class="note">Selection is the heart of VisiData: select rows, then use a <kbd>g</kbd> command to act on all of them.</p>
+    <table>
+        <tr><td class="k"><kbd>s</kbd> <kbd>t</kbd> <kbd>u</kbd></td><td>select / toggle / unselect current row</td></tr>
+        <tr><td class="k"><kbd>gs</kbd> <kbd>gt</kbd> <kbd>gu</kbd></td><td>select / toggle / unselect <em>all</em> rows</td></tr>
+        <tr><td class="k"><kbd>|</kbd> <span class="or">/</span> <kbd>\</kbd></td><td>select / unselect by regex in this column</td></tr>
+        <tr><td class="k"><kbd>g|</kbd> <span class="or">/</span> <kbd>g\</kbd></td><td>select / unselect by regex in <em>any</em> column</td></tr>
+        <tr><td class="k"><kbd>z|</kbd> <span class="or">/</span> <kbd>z\</kbd></td><td>select / unselect by Python expression</td></tr>
+        <tr><td class="k"><kbd>,</kbd></td><td>select rows matching this cell's displayed value</td></tr>
+        <tr><td class="k"><kbd>g,</kbd></td><td>select rows matching this whole row</td></tr>
+        <tr><td class="k"><kbd>z,</kbd> <span class="or">/</span> <kbd>gz,</kbd></td><td>same, but on <em>typed</em> rather than displayed values</td></tr>
+        <tr><td class="k"><kbd>zs</kbd> <span class="or">/</span> <kbd>gzs</kbd></td><td>select from top to cursor / cursor to bottom</td></tr>
+        <tr><td class="k"><kbd>zu</kbd> <span class="or">/</span> <kbd>gzu</kbd></td><td>unselect from top to cursor / cursor to bottom</td></tr>
+        <tr><td class="k"><kbd>zt</kbd> <span class="or">/</span> <kbd>gzt</kbd></td><td>toggle from top to cursor / cursor to bottom</td></tr>
+        <tr><td class="k"><kbd>z{</kbd> <span class="or">/</span> <kbd>z}</kbd></td><td>select back / forward to the next selected row</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Rows</h2>
+    <table>
+        <tr><td class="k"><kbd>a</kbd> <span class="or">/</span> <kbd>ga</kbd></td><td>append one blank row / N blank rows</td></tr>
+        <tr><td class="k"><kbd>d</kbd> <span class="or">/</span> <kbd>gd</kbd></td><td>delete current row / selected rows</td></tr>
+        <tr><td class="k"><kbd>x</kbd> <span class="or">/</span> <kbd>gx</kbd></td><td>cut current row / selected rows to clipboard</td></tr>
+        <tr><td class="k"><kbd>y</kbd> <span class="or">/</span> <kbd>gy</kbd></td><td>copy current row / selected rows</td></tr>
+        <tr><td class="k"><kbd>p</kbd> <span class="or">/</span> <kbd>P</kbd></td><td>paste after / before the current row</td></tr>
+        <tr><td class="k"><kbd>Y</kbd> <span class="or">/</span> <kbd>gY</kbd></td><td>copy row / selected rows to the <strong>system</strong> clipboard</td></tr>
+        <tr><td class="k"><kbd>gP</kbd></td><td>open the system clipboard as a new sheet</td></tr>
+        <tr><td class="k"><kbd>K</kbd> <span class="or">/</span> <kbd>J</kbd></td><td>slide row up / down one position</td></tr>
+        <tr><td class="k"><kbd>gK</kbd> <span class="or">/</span> <kbd>gJ</kbd></td><td>slide row to top / bottom</td></tr>
+        <tr><td class="k"><kbd>zK</kbd> <span class="or">/</span> <kbd>zJ</kbd></td><td>slide row N positions up / down</td></tr>
+        <tr><td class="k"><kbd>zv</kbd> <span class="or">/</span> <kbd>gzv</kbd></td><td>set row height to N / to fit</td></tr>
+        <tr><td class="k"><kbd>v</kbd></td><td>toggle multiline display</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Cells &amp; values</h2>
+    <table>
+        <tr><td class="k"><kbd>e</kbd></td><td>edit the current cell</td></tr>
+        <tr><td class="k"><kbd>ge</kbd></td><td>set this column to one value, for selected rows</td></tr>
+        <tr><td class="k"><kbd>zd</kbd> <span class="or">/</span> <kbd>gzd</kbd></td><td>blank cell / blank column in selected rows</td></tr>
+        <tr><td class="k"><kbd>zy</kbd> <span class="or">/</span> <kbd>gzy</kbd></td><td>copy cell / column cells from selected rows</td></tr>
+        <tr><td class="k"><kbd>zx</kbd> <span class="or">/</span> <kbd>gzx</kbd></td><td>cut cell / column cells from selected rows</td></tr>
+        <tr><td class="k"><kbd>zp</kbd> <span class="or">/</span> <kbd>gzp</kbd></td><td>paste into cell / into column for selected rows</td></tr>
+        <tr><td class="k"><kbd>zY</kbd> <span class="or">/</span> <kbd>gzY</kbd></td><td>copy cell / column cells to the system clipboard</td></tr>
+        <tr><td class="k"><kbd>zP</kbd> <span class="or">/</span> <kbd>gzP</kbd></td><td>paste system clipboard at cursor / into selected cells</td></tr>
+        <tr><td class="k"><kbd>g=</kbd></td><td>set column for selected rows to a Python expression</td></tr>
+        <tr><td class="k"><kbd>z=</kbd></td><td>set <em>this cell</em> from a Python expression</td></tr>
+        <tr><td class="k"><kbd>gz=</kbd></td><td>set column from a Python <em>sequence</em>, item by item</td></tr>
+        <tr><td class="k"><kbd>g*</kbd> <span class="or">/</span> <kbd>gz*</kbd></td><td>regex substitute in this column / all columns</td></tr>
+        <tr><td class="k"><kbd>f</kbd></td><td>fill nulls in <em>selected rows</em> from the value above</td></tr>
+        <tr><td class="k"><kbd>gi</kbd> <span class="or">/</span> <kbd>gzi</kbd></td><td>fill column with 1,2,3&hellip; / with a step</td></tr>
+        <tr><td class="k"><kbd>Ctrl+O</kbd></td><td>edit the cell in <kbd>$EDITOR</kbd></td></tr>
+        <tr><td class="k"><kbd>U</kbd> <span class="or">/</span> <kbd>R</kbd></td><td>undo / redo the last change</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Columns: arrange</h2>
+    <table>
+        <tr><td class="k"><kbd>-</kbd> <span class="or">/</span> <kbd>gv</kbd></td><td>hide this column / unhide all</td></tr>
+        <tr><td class="k"><kbd>g-</kbd></td><td>hide every column that has only one distinct value</td></tr>
+        <tr><td class="k"><kbd>!</kbd> <span class="or">/</span> <kbd>z!</kbd></td><td>toggle / clear key column (keys pin to the left)</td></tr>
+        <tr><td class="k"><kbd>^</kbd></td><td>rename this column</td></tr>
+        <tr><td class="k"><kbd>g^</kbd></td><td>name unnamed columns from the current row</td></tr>
+        <tr><td class="k"><kbd>z^</kbd> <span class="or">/</span> <kbd>gz^</kbd></td><td>rename this / all columns from selected rows</td></tr>
+        <tr><td class="k"><kbd>H</kbd> <span class="or">/</span> <kbd>L</kbd></td><td>slide column left / right one position</td></tr>
+        <tr><td class="k"><kbd>gH</kbd> <span class="or">/</span> <kbd>gL</kbd></td><td>slide column to far left / far right</td></tr>
+        <tr><td class="k"><kbd>zH</kbd> <span class="or">/</span> <kbd>zL</kbd></td><td>slide column N positions left / right</td></tr>
+        <tr><td class="k"><kbd>_</kbd> <span class="or">/</span> <kbd>g_</kbd></td><td>toggle full width, this column / all columns</td></tr>
+        <tr><td class="k"><kbd>z_</kbd> <span class="or">/</span> <kbd>gz_</kbd></td><td>set width to N, this column / all columns</td></tr>
+        <tr><td class="k"><kbd>z-</kbd></td><td>halve this column's width</td></tr>
+    </table>
+    <h3>Sorting</h3>
+    <table>
+        <tr><td class="k"><kbd>[</kbd> <span class="or">/</span> <kbd>]</kbd></td><td>sort ascending / descending by this column</td></tr>
+        <tr><td class="k"><kbd>g[</kbd> <span class="or">/</span> <kbd>g]</kbd></td><td>sort by <em>all key columns</em></td></tr>
+        <tr><td class="k"><kbd>z[</kbd> <span class="or">/</span> <kbd>z]</kbd></td><td>add to the sort, keeping existing criteria</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Column types</h2>
+    <p class="note">Typing a column is what makes sorting, maths and aggregators behave. Untyped columns are just strings.</p>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>#</kbd></td><td>int</td></tr>
+        <tr><td class="k"><kbd>%</kbd></td><td>float</td></tr>
+        <tr><td class="k"><kbd>$</kbd></td><td>currency</td></tr>
+        <tr><td class="k"><kbd>@</kbd></td><td>date</td></tr>
+        <tr><td class="k"><kbd>~</kbd></td><td>string</td></tr>
+        <tr><td class="k"><kbd>z#</kbd></td><td>len &mdash; length of the value</td></tr>
+        <tr><td class="k"><kbd>z%</kbd></td><td>SI float (1.2k, 3.4M)</td></tr>
+        <tr><td class="k"><kbd>z@</kbd></td><td>date with a custom format</td></tr>
+        <tr><td class="k"><kbd>z~</kbd></td><td>anytype (clear the type)</td></tr>
+        <tr><td class="k"><kbd>Alt+-</kbd> <span class="or">/</span> <kbd>Alt++</kbd></td><td>fewer / more decimal places</td></tr>
+        <tr><td class="k"><kbd>g%</kbd></td><td>set decimal places for all columns to N</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Columns: derive new ones</h2>
+    <table>
+        <tr><td class="k"><kbd>=</kbd></td><td>new column from a Python expression <em>(other column names are variables)</em></td></tr>
+        <tr><td class="k"><kbd>z;</kbd></td><td>new column from a shell command <em>(<kbd>$colname</kbd> variables)</em></td></tr>
+        <tr><td class="k"><kbd>;</kbd></td><td>new columns from regex capture groups</td></tr>
+        <tr><td class="k"><kbd>:</kbd></td><td>new columns by splitting on a regex</td></tr>
+        <tr><td class="k"><kbd>*</kbd></td><td>new column: this one with a regex substituted</td></tr>
+        <tr><td class="k"><kbd>i</kbd> <span class="or">/</span> <kbd>zi</kbd></td><td>new column of 1,2,3&hellip; / with a step</td></tr>
+        <tr><td class="k"><kbd>za</kbd> <span class="or">/</span> <kbd>gza</kbd></td><td>append one / N empty columns</td></tr>
+        <tr><td class="k"><kbd>w</kbd></td><td>window column: each row plus N before and after</td></tr>
+        <tr><td class="k"><kbd>'</kbd> <span class="or">/</span> <kbd>z'</kbd></td><td>add frozen copy of column / freeze in place</td></tr>
+        <tr><td class="k"><kbd>g'</kbd></td><td>frozen copy of the whole sheet</td></tr>
+        <tr><td class="k"><kbd>gz'</kbd></td><td>reset the cache on all visible columns</td></tr>
+    </table>
+    <h3>Nested data</h3>
+    <table>
+        <tr><td class="k"><kbd>(</kbd> <span class="or">/</span> <kbd>)</kbd></td><td>expand / contract this container column one level</td></tr>
+        <tr><td class="k"><kbd>g(</kbd> <span class="or">/</span> <kbd>g)</kbd></td><td>expand / contract all container columns</td></tr>
+        <tr><td class="k"><kbd>z(</kbd> <span class="or">/</span> <kbd>gz(</kbd></td><td>expand to a given depth <em>(0 = fully)</em></td></tr>
+        <tr><td class="k"><kbd>zM</kbd></td><td>unfurl: one row per item in this list/dict column</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Summarize</h2>
+    <table>
+        <tr><td class="k"><kbd>+</kbd></td><td>attach an aggregator to this column</td></tr>
+        <tr><td class="k"><kbd>z+</kbd></td><td>run an aggregator over selected rows, show in memo</td></tr>
+        <tr><td class="k"><kbd>F</kbd></td><td><strong>frequency table</strong> grouped on this column</td></tr>
+        <tr><td class="k"><kbd>gF</kbd></td><td>frequency table grouped on all key columns</td></tr>
+        <tr><td class="k"><kbd>zF</kbd></td><td>one-line summary of all rows and selected rows</td></tr>
+        <tr><td class="k"><kbd>I</kbd></td><td><strong>describe sheet</strong>: stats for every visible column</td></tr>
+        <tr><td class="k"><kbd>gI</kbd></td><td>describe every sheet on the stack</td></tr>
+        <tr><td class="k"><kbd>Alt+m</kbd></td><td>memo this cell's value for reuse</td></tr>
+        <tr><td class="k"><kbd>Alt+M</kbd></td><td>open the Memory Sheet</td></tr>
+    </table>
+    <p class="note">
+        <strong>Aggregators:</strong> <code>min max sum avg mean median mode stdev
+        count distinct list keymin keymax rank</code>, plus percentiles
+        <code>p10 p25 p50 p75 p90 p95 p99</code> and quantile groups <code>q3 q4 q5 q10</code>.
+        Several can be attached to one column at once.
+    </p>
+</section>
+
+<section>
+    <h2>Reshape</h2>
+    <table>
+        <tr><td class="k"><kbd>W</kbd></td><td><strong>pivot</strong>: group by key columns, summarize this one</td></tr>
+        <tr><td class="k"><kbd>M</kbd></td><td><strong>melt</strong> (unpivot): non-key columns become variable/value rows</td></tr>
+        <tr><td class="k"><kbd>gM</kbd></td><td>melt, using regex capture groups to name the parts</td></tr>
+        <tr><td class="k"><kbd>T</kbd></td><td><strong>transpose</strong> rows and columns</td></tr>
+        <tr><td class="k"><kbd>&amp;</kbd></td><td>join the top two sheets on the stack</td></tr>
+        <tr><td class="k"><kbd>g&amp;</kbd></td><td>join all sheets on the stack</td></tr>
+        <tr><td class="k"><kbd>&amp;</kbd> <em>on Sheets</em></td><td>join the sheets you selected there</td></tr>
+    </table>
+    <p class="note">
+        Joins match on <strong>key columns</strong> &mdash; set them with <kbd>!</kbd> first.
+    </p>
+    <h3>Join types</h3>
+    <table class="narrow-keys">
+        <tr><td class="k"><code>inner</code></td><td>rows with matching keys on all sheets</td></tr>
+        <tr><td class="k"><code>outer</code></td><td>all rows from the first sheet</td></tr>
+        <tr><td class="k"><code>full</code></td><td>all rows from all sheets (union)</td></tr>
+        <tr><td class="k"><code>diff</code></td><td>only rows <em>not</em> in all sheets</td></tr>
+        <tr><td class="k"><code>append</code></td><td>all rows, columns from all sheets</td></tr>
+        <tr><td class="k"><code>concat</code></td><td>all rows, columns/types from the first sheet</td></tr>
+        <tr><td class="k"><code>extend</code></td><td>rows and types from the first sheet, columns from all</td></tr>
+        <tr><td class="k"><code>merge</code></td><td>all rows; on key match, keep the latest truthy value</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Sheets &amp; panes</h2>
+    <table>
+        <tr><td class="k"><kbd>S</kbd> <span class="or">/</span> <kbd>gS</kbd></td><td>sheet stack / every sheet this session</td></tr>
+        <tr><td class="k"><kbd>Enter</kbd></td><td>dive into the current row</td></tr>
+        <tr><td class="k"><kbd>gEnter</kbd></td><td>dive into all selected rows</td></tr>
+        <tr><td class="k"><kbd>zEnter</kbd></td><td>open the current <em>cell</em> as a sheet</td></tr>
+        <tr><td class="k"><kbd>`</kbd></td><td>open the source sheet behind this one</td></tr>
+        <tr><td class="k"><kbd>g&lt;</kbd> <span class="or">/</span> <kbd>g&gt;</kbd></td><td>previous / next sheet on the parent index</td></tr>
+        <tr><td class="k"><kbd>Ctrl+^</kbd></td><td>jump to the previous sheet in this pane</td></tr>
+        <tr><td class="k"><kbd>gCtrl+^</kbd></td><td>jump to the first sheet</td></tr>
+        <tr><td class="k"><kbd>Alt+1</kbd>&hellip;<kbd>Alt+0</kbd></td><td>jump to sheet 1&ndash;10</td></tr>
+        <tr><td class="k"><kbd>"</kbd> <span class="or">/</span> <kbd>g"</kbd></td><td>duplicate sheet with selected rows / all rows</td></tr>
+        <tr><td class="k"><kbd>z"</kbd> <span class="or">/</span> <kbd>gz"</kbd></td><td>same, but deep-copying the rows</td></tr>
+        <tr><td class="k"><kbd>C</kbd> <span class="or">/</span> <kbd>gC</kbd></td><td>Columns Sheet, this sheet / all sheets</td></tr>
+        <tr><td class="k"><kbd>o</kbd></td><td>open another file or URL</td></tr>
+        <tr><td class="k"><kbd>A</kbd></td><td>new empty sheet</td></tr>
+        <tr><td class="k"><kbd>Ctrl+R</kbd> <span class="or">/</span> <kbd>zCtrl+R</kbd></td><td>reload sheet / reload rows, keeping columns</td></tr>
+    </table>
+    <h3>Split pane</h3>
+    <table>
+        <tr><td class="k"><kbd>Z</kbd></td><td>split the screen and push the sheet below into it</td></tr>
+        <tr><td class="k"><kbd>zZ</kbd> <span class="or">/</span> <kbd>gZ</kbd></td><td>set split size / close the split</td></tr>
+        <tr><td class="k"><kbd>Tab</kbd> <span class="or">/</span> <kbd>gTab</kbd></td><td>jump to the other pane / swap the panes</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Plot</h2>
+    <table>
+        <tr><td class="k"><kbd>.</kbd></td><td>plot this numeric column against the key columns</td></tr>
+        <tr><td class="k"><kbd>g.</kbd></td><td>plot every visible numeric column</td></tr>
+    </table>
+    <p class="note">A numeric key column becomes the x-axis; categorical key columns pick the colours.</p>
+    <h3>On a graph</h3>
+    <table>
+        <tr><td class="k"><kbd>+</kbd> <span class="or">/</span> <kbd>-</kbd></td><td>zoom in / out</td></tr>
+        <tr><td class="k"><kbd>_</kbd> <span class="or">/</span> <kbd>g_</kbd></td><td>zoom to fit everything / fit the y-axis</td></tr>
+        <tr><td class="k"><kbd>zz</kbd></td><td>zoom to the cursor box</td></tr>
+        <tr><td class="k"><kbd>x</kbd> <span class="or">/</span> <kbd>y</kbd></td><td>set x / y axis limits</td></tr>
+        <tr><td class="k"><kbd>s</kbd> <kbd>t</kbd> <kbd>u</kbd></td><td>select / toggle / unselect source rows under the cursor</td></tr>
+        <tr><td class="k"><kbd>gs</kbd> <kbd>gt</kbd> <kbd>gu</kbd></td><td>same, for everything currently visible</td></tr>
+        <tr><td class="k"><kbd>d</kbd> <span class="or">/</span> <kbd>gd</kbd></td><td>delete source rows in the cursor / on screen</td></tr>
+        <tr><td class="k"><kbd>Enter</kbd> <span class="or">/</span> <kbd>gEnter</kbd></td><td>open source rows in the cursor / on screen</td></tr>
+        <tr><td class="k"><kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>resize the cursor box</td></tr>
+        <tr><td class="k"><kbd>gx</kbd> <span class="or">/</span> <kbd>gy</kbd></td><td>draw reference lines at given x / y values</td></tr>
+        <tr><td class="k"><kbd>zx</kbd> <span class="or">/</span> <kbd>zy</kbd></td><td>erase those reference lines</td></tr>
+        <tr><td class="k"><kbd>zc</kbd> <span class="or">/</span> <kbd>C</kbd></td><td>cycle colour palette / open the palette sheet</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Save &amp; replay</h2>
+    <table>
+        <tr><td class="k"><kbd>Ctrl+S</kbd></td><td>save this sheet &mdash; filetype comes from the extension</td></tr>
+        <tr><td class="k"><kbd>gCtrl+S</kbd></td><td>save all sheets to a file or directory</td></tr>
+        <tr><td class="k"><kbd>zCtrl+S</kbd></td><td>commit edits back to the source <em>(not undoable)</em></td></tr>
+        <tr><td class="k"><kbd>Ctrl+D</kbd></td><td>save the command log as a <kbd>.vdj</kbd> script</td></tr>
+        <tr><td class="k"><kbd>D</kbd></td><td>command log for this sheet, loose ends removed</td></tr>
+        <tr><td class="k"><kbd>gD</kbd> <span class="or">/</span> <kbd>zD</kbd></td><td>whole session / this sheet only</td></tr>
+        <tr><td class="k"><kbd>m</kbd> <span class="or">/</span> <kbd>gm</kbd></td><td>start-stop recording a macro / list macros</td></tr>
+        <tr><td class="k"><kbd>Ctrl+K</kbd></td><td>cancel a running replay</td></tr>
+    </table>
+    <p class="note">Every action is logged, so an exploratory session can be replayed as a pipeline: <kbd>vd -p session.vdj -b -o out.csv</kbd>.</p>
+</section>
+
+<section>
+    <h2>Python &amp; diagnostics</h2>
+    <table>
+        <tr><td class="k"><kbd>Ctrl+X</kbd></td><td>evaluate a Python expression, open the result</td></tr>
+        <tr><td class="k"><kbd>zCtrl+X</kbd></td><td>same, with the current row in scope</td></tr>
+        <tr><td class="k"><kbd>Ctrl+Y</kbd> <span class="or">/</span> <kbd>zCtrl+Y</kbd></td><td>open current row / cell as a Python object</td></tr>
+        <tr><td class="k"><kbd>gCtrl+Y</kbd></td><td>open the sheet itself as a Python object</td></tr>
+        <tr><td class="k"><kbd>gCtrl+X</kbd></td><td>import a Python module into the global scope</td></tr>
+        <tr><td class="k"><kbd>Ctrl+E</kbd> <span class="or">/</span> <kbd>gCtrl+E</kbd></td><td>traceback for the last error / recent errors</td></tr>
+        <tr><td class="k"><kbd>zCtrl+E</kbd></td><td>traceback for the error in this cell</td></tr>
+        <tr><td class="k"><kbd>Ctrl+T</kbd> <span class="or">/</span> <kbd>zCtrl+T</kbd></td><td>threads for all sheets / this sheet</td></tr>
+        <tr><td class="k"><kbd>Ctrl+P</kbd></td><td>status message history</td></tr>
+        <tr><td class="k"><kbd>Ctrl+_</kbd></td><td>toggle profiling</td></tr>
+        <tr><td class="k"><kbd>Ctrl+Z</kbd></td><td>suspend VisiData to the shell</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Typing into a prompt</h2>
+    <p class="note">These work in every input line &mdash; search, expressions, cell edits.</p>
+    <table>
+        <tr><td class="k"><kbd>Ctrl+A</kbd> <span class="or">/</span> <kbd>Ctrl+E</kbd></td><td>start / end of line</td></tr>
+        <tr><td class="k"><kbd>Ctrl+B</kbd> <span class="or">/</span> <kbd>Ctrl+F</kbd></td><td>back / forward one character</td></tr>
+        <tr><td class="k"><kbd>Ctrl+Left</kbd> <span class="or">/</span> <kbd>Ctrl+Right</kbd></td><td>back / forward one word</td></tr>
+        <tr><td class="k"><kbd>Ctrl+U</kbd> <span class="or">/</span> <kbd>Ctrl+K</kbd></td><td>delete to start / to end of line</td></tr>
+        <tr><td class="k"><kbd>Ctrl+W</kbd></td><td>delete the word before the cursor</td></tr>
+        <tr><td class="k"><kbd>Ctrl+D</kbd> <span class="or">/</span> <kbd>Bksp</kbd></td><td>delete character forward / back</td></tr>
+        <tr><td class="k"><kbd>Ctrl+T</kbd></td><td>transpose the last two characters</td></tr>
+        <tr><td class="k"><kbd>Ctrl+R</kbd></td><td>reset to the original value</td></tr>
+        <tr><td class="k"><kbd>Ctrl+Y</kbd></td><td>paste the internal clipboard value</td></tr>
+        <tr><td class="k"><kbd>Ctrl+V</kbd></td><td>insert the next keystroke literally</td></tr>
+        <tr><td class="k"><kbd>Ctrl+O</kbd></td><td>edit this input in <kbd>$EDITOR</kbd></td></tr>
+        <tr><td class="k"><kbd>Tab</kbd> <span class="or">/</span> <kbd>Shift+Tab</kbd></td><td>next / previous completion</td></tr>
+        <tr><td class="k"><kbd>Up</kbd> <span class="or">/</span> <kbd>Down</kbd></td><td>walk back through input history</td></tr>
+        <tr><td class="k"><kbd>Enter</kbd></td><td>accept</td></tr>
+        <tr><td class="k"><kbd>Esc</kbd> <span class="or">/</span> <kbd>Ctrl+C</kbd></td><td>cancel</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>On the Columns Sheet <kbd>C</kbd></h2>
+    <p class="note">Select columns here, then act on all of them at once.</p>
+    <table>
+        <tr><td class="k"><kbd>g!</kbd> <span class="or">/</span> <kbd>gz!</kbd></td><td>make selected columns keys / clear keys</td></tr>
+        <tr><td class="k"><kbd>g-</kbd></td><td>hide selected columns</td></tr>
+        <tr><td class="k"><kbd>g+</kbd></td><td>add an aggregator to selected columns</td></tr>
+        <tr><td class="k"><kbd>g#</kbd> <kbd>g%</kbd> <kbd>g$</kbd> <kbd>g@</kbd> <kbd>g~</kbd></td><td>type selected columns int / float / currency / date / str</td></tr>
+        <tr><td class="k"><kbd>g.</kbd></td><td>plot the selected columns</td></tr>
+        <tr><td class="k"><kbd>&amp;</kbd></td><td>join sheets on the selected columns</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>On a Frequency Table <kbd>F</kbd></h2>
+    <table>
+        <tr><td class="k"><kbd>Enter</kbd></td><td>open the source rows in this bin</td></tr>
+        <tr><td class="k"><kbd>gEnter</kbd></td><td>open the source rows in all selected bins</td></tr>
+        <tr><td class="k"><kbd>zEnter</kbd></td><td>open the source rows <em>excluding</em> this bin</td></tr>
+        <tr><td class="k"><kbd>gzEnter</kbd></td><td>open the source rows excluding selected bins</td></tr>
+        <tr><td class="k"><kbd>s</kbd> <kbd>t</kbd> <kbd>u</kbd></td><td>select/toggle/unselect &mdash; propagates to the source sheet</td></tr>
+    </table>
+    <p class="note">Selecting bins here and diving back out is the fastest way to filter a large sheet.</p>
+</section>
+
+<section>
+    <h2>On a Directory Sheet</h2>
+    <table>
+        <tr><td class="k"><kbd>Enter</kbd> <span class="or">/</span> <kbd>gEnter</kbd></td><td>open this file / the selected files</td></tr>
+        <tr><td class="k"><kbd>zEnter</kbd></td><td>open the file, choosing the filetype</td></tr>
+        <tr><td class="k"><kbd>`</kbd></td><td>go to the parent directory</td></tr>
+        <tr><td class="k"><kbd>y</kbd> <span class="or">/</span> <kbd>gy</kbd></td><td>copy this file / selected files to a directory</td></tr>
+        <tr><td class="k"><kbd>Ctrl+O</kbd> <span class="or">/</span> <kbd>gCtrl+O</kbd></td><td>open in <kbd>$EDITOR</kbd></td></tr>
+        <tr><td class="k"><kbd>e</kbd> <span class="or">/</span> <kbd>d</kbd></td><td>rename (edit the cell) / delete</td></tr>
+        <tr><td class="k"><kbd>zCtrl+S</kbd></td><td><strong>apply</strong> those renames and deletes to disk</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Help &amp; options</h2>
+    <table>
+        <tr><td class="k"><kbd>Space</kbd></td><td>run any command by name, with completion</td></tr>
+        <tr><td class="k"><kbd>zSpace</kbd></td><td>same, without the suggestion palette</td></tr>
+        <tr><td class="k"><kbd>Alt+h</kbd></td><td>open the help menu</td></tr>
+        <tr><td class="k"><kbd>zCtrl+H</kbd></td><td><strong>every command on this sheet</strong>, with its keys</td></tr>
+        <tr><td class="k"><kbd>gzCtrl+H</kbd></td><td>every command on every sheet type</td></tr>
+        <tr><td class="k"><kbd>F1</kbd></td><td>the VisiData man page</td></tr>
+        <tr><td class="k"><kbd>b</kbd> <span class="or">/</span> <kbd>Ctrl+G</kbd></td><td>toggle sidebar / cycle sidebar panels</td></tr>
+        <tr><td class="k"><kbd>gb</kbd></td><td>open the sidebar as its own sheet</td></tr>
+        <tr><td class="k"><kbd>O</kbd> <span class="or">/</span> <kbd>zO</kbd></td><td>global options / options for this sheet only</td></tr>
+        <tr><td class="k"><kbd>gO</kbd></td><td>open <kbd>.visidatarc</kbd> as a text sheet</td></tr>
+        <tr><td class="k"><kbd>Ctrl+V</kbd></td><td>show the version</td></tr>
+        <tr><td class="k"><kbd>Alt+f</kbd> <kbd>Alt+e</kbd> <kbd>Alt+v</kbd> &hellip;</td><td>open the File / Edit / View menus</td></tr>
+    </table>
+    <p class="note">
+        Options edited on the Options Sheet last for the session; write them to
+        <kbd>~/.visidatarc</kbd> to keep them.
+    </p>
+</section>
+
+</div>
+
+<p class="colophon">
+    Commands extracted from the VisiData source and checked against
+    <code>visidata.vd.bindkeys</code>. Not exhaustive &mdash; press
+    <kbd>zCtrl+H</kbd> in VisiData for the complete, live list for whatever sheet you are on.
+</p>
+
+<script src="../assets/filter.js"></script>
+</body>
+</html>
