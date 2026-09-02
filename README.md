@@ -28,7 +28,16 @@ There is no build step. Open `index.html` directly, or serve the directory:
 python3 -m http.server
 ```
 
-It also deploys to GitHub Pages as-is.
+## GitHub Pages
+
+The site deploys as-is, with no build step: in the repository's
+**Settings → Pages**, set **Source** to *Deploy from a branch*, pick the
+branch and the `/ (root)` folder.
+
+Every path in the site is relative, so it works both at a domain root and
+under a project subpath like `https://<user>.github.io/cheatsheets/`. The
+empty `.nojekyll` file tells Pages to publish the files verbatim instead of
+running them through Jekyll.
 
 ## Adding a sheet
 
