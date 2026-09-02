@@ -198,6 +198,22 @@ kbd + kbd { margin-left: 3px; }
 em { color: var(--muted); font-style: italic; }
 strong { font-weight: 600; }
 
+/* ---------- code block ---------- */
+
+pre.code {
+    margin: 0 0 6px;
+    padding: 7px 9px;
+    background: var(--key-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: .72rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--fg);
+}
+
 /* ---------- legend / callout ---------- */
 
 .legend {
@@ -209,6 +225,8 @@ strong { font-weight: 600; }
 }
 
 .legend table { font-size: .78rem; margin: 0; }
+/* Legend labels are short words, not chords - never break them. */
+.legend td.k { white-space: nowrap; }
 .legend tr { border-bottom: none; }
 .legend td { padding: 1.5px 6px 1.5px 0; }
 
@@ -336,6 +354,7 @@ strong { font-weight: 600; }
     }
 
     .note { font-size: 6.2pt; margin-bottom: 3px; }
+    pre.code { font-size: 5.9pt; padding: 3px 4px; line-height: 1.35; border-width: 0.4pt; }
     .legend { padding: 4px 5px; border-left-width: 2pt; }
     .legend table { font-size: 6.4pt; }
 
