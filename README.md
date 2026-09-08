@@ -11,6 +11,7 @@ Inspired by [acrogenesis/omarchy-cheat-sheet](https://github.com/acrogenesis/oma
 | Sheet | Covers |
 | ----- | ------ |
 | [VisiData](sheets/visidata.html) | VisiData 3.x — navigation, selection, column types, derived columns, aggregators, pivot/melt/join, plotting, command log |
+| [herdr](sheets/herdr.html) | herdr 0.8 — prefix keys, copy / navigate / resize / goto modes, mouse, agent states, persistence, the `herdr` CLI, tmux-to-herdr map, key config |
 | [rovr](sheets/rovr.html) | rovr — keybindings by context, chord menus, `base`/`vim`/`sane` preset differences, openers, context menu, command expansions |
 
 ## Layout
@@ -69,6 +70,11 @@ The rovr sheet comes from parsing the shipped `keys.toml` and the `vim` /
 `sane` presets, and diffing them against each other to find the differences
 worth printing. Keys are written exactly as `keys.toml` spells them, so what
 is on the sheet is what you would type into a config file.
+
+The herdr sheet comes from `herdr --default-config` and the `KeysConfig` defaults
+in the 0.8 source for the configurable actions, plus the hardcoded key handlers
+for copy, navigate, resize and goto modes. Keys are written in herdr's own
+config syntax (`prefix+shift+n`), so they can be pasted into `[keys]`.
 
 Each sheet is checked back against its source: every `<kbd>` on the page is
 extracted and matched against the real binding table, so a typo or a stale key

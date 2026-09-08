@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>herdr Cheat Sheet</title>
+<meta name="description" content="A compact, printable herdr cheat sheet: prefix keys, copy and navigate modes, the mouse, agent states, the herdr CLI, and a tmux-to-herdr map.">
+<link rel="stylesheet" href="../assets/cheatsheet.css">
+</head>
+<body>
+
+<header class="masthead">
+    <h1>herdr</h1>
+    <p class="tagline">
+        Keyboard, mouse and CLI reference for <a href="https://herdr.dev">herdr</a>, a terminal
+        multiplexer built around coding agents. Defaults taken from the 0.8 source.
+    </p>
+    <div class="toolbar">
+        <input type="search" id="filter" placeholder="Filter commands&hellip; (press /)" aria-label="Filter commands">
+        <span class="count" id="count"></span>
+        <button class="btn" onclick="window.print()">Print</button>
+        <a class="btn" href="../index.html">All sheets</a>
+    </div>
+</header>
+
+<p class="no-results" id="noresults">No commands match that filter.</p>
+
+<div class="sheet" id="sheet">
+
+<section class="legend">
+    <h2>How to read this sheet</h2>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>prefix</kbd></td><td>is <kbd>ctrl+b</kbd>. <kbd>prefix+c</kbd> means: press <kbd>ctrl+b</kbd>, release, then the letter c.</td></tr>
+        <tr><td class="k">spelling</td><td>Keys are written as <code>config.toml</code> spells them, so a chord here can be pasted into <code>[keys]</code>.</td></tr>
+        <tr><td class="k">workspace</td><td>a project: what tmux calls a <em>session</em>. Holds <strong>tabs</strong> (tmux windows) of <strong>panes</strong>.</td></tr>
+        <tr><td class="k">agent</td><td>a coding agent herdr has recognised in a pane. The sidebar shows its state.</td></tr>
+    </table>
+    <p class="note">
+        <kbd>prefix+?</kbd> shows the live bindings, including anything you have remapped. Everything on this
+        sheet is also reachable with the mouse.
+    </p>
+</section>
+
+<section>
+    <h2>Command line</h2>
+    <table class="wide-keys">
+        <tr><td class="k"><code>herdr</code></td><td>launch, or reattach to the running server</td></tr>
+        <tr><td class="k"><code>herdr --session</code> <em>name</em></td><td>a separate named server, with its own panes and state</td></tr>
+        <tr><td class="k"><code>herdr --remote</code> <em>host</em></td><td>attach to a herdr server over SSH, using local keybindings</td></tr>
+        <tr><td class="k"><code>--remote-keybindings server</code></td><td>&hellip;using the remote machine's keybindings instead</td></tr>
+        <tr><td class="k"><code>herdr session list</code></td><td>named sessions; also <code>attach</code>, <code>stop</code>, <code>delete</code></td></tr>
+        <tr><td class="k"><code>herdr status</code></td><td>client and server status <em>(<code>--json</code>)</em></td></tr>
+        <tr><td class="k"><code>herdr server stop</code></td><td>stop the server <strong>and every pane in it</strong></td></tr>
+        <tr><td class="k"><code>herdr server reload-config</code></td><td>apply <code>config.toml</code> without restarting</td></tr>
+        <tr><td class="k"><code>herdr config check</code></td><td>validate the config and print diagnostics</td></tr>
+        <tr><td class="k"><code>herdr config reset-keys</code></td><td>back up the config and drop custom keybindings</td></tr>
+        <tr><td class="k"><code>herdr --default-config</code></td><td>print every setting with its default</td></tr>
+        <tr><td class="k"><code>herdr update</code></td><td>install the latest build; <code>--handoff</code> keeps panes alive</td></tr>
+        <tr><td class="k"><code>herdr completion zsh</code></td><td>shell completions <em>(bash, fish, powershell too)</em></td></tr>
+        <tr><td class="k"><code>herdr --no-session</code></td><td>single process, no server &mdash; escape hatch</td></tr>
+        <tr><td class="k"><code>herdr --skill</code></td><td>print the agent skill file that teaches an AI the CLI</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Global</h2>
+    <table>
+        <tr><td class="k"><kbd>prefix+?</kbd></td><td>keybinding help; <kbd>/</kbd> filters it</td></tr>
+        <tr><td class="k"><kbd>prefix+s</kbd></td><td>settings: theme, sounds, indicators, integrations</td></tr>
+        <tr><td class="k"><kbd>prefix+q</kbd></td><td><strong>detach</strong> &mdash; everything keeps running</td></tr>
+        <tr><td class="k"><kbd>prefix+b</kbd></td><td>toggle the sidebar</td></tr>
+        <tr><td class="k"><kbd>prefix+o</kbd></td><td>jump to the pane behind the latest notification</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+r</kbd></td><td>reload <code>config.toml</code></td></tr>
+        <tr><td class="k"><kbd>ctrl+b</kbd> <kbd>ctrl+b</kbd></td><td>send a literal <kbd>ctrl+b</kbd> to the pane</td></tr>
+        <tr><td class="k"><kbd>esc</kbd></td><td>leave prefix mode without doing anything</td></tr>
+    </table>
+    <p class="note">There is no quit key. Detach, then <code>herdr server stop</code> if you really want the panes gone.</p>
+</section>
+
+<section>
+    <h2>Panes</h2>
+    <table>
+        <tr><td class="k"><kbd>prefix+v</kbd></td><td>split: new pane to the <strong>right</strong></td></tr>
+        <tr><td class="k"><kbd>prefix+minus</kbd></td><td>split: new pane <strong>below</strong></td></tr>
+        <tr><td class="k"><kbd>prefix+h</kbd> <kbd>prefix+j</kbd> <kbd>prefix+k</kbd> <kbd>prefix+l</kbd></td><td>focus the pane left / down / up / right</td></tr>
+        <tr><td class="k"><kbd>prefix+tab</kbd> <span class="or">/</span> <kbd>prefix+shift+tab</kbd></td><td>cycle to the next / previous pane</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+h</kbd> <kbd>prefix+shift+j</kbd> <kbd>prefix+shift+k</kbd> <kbd>prefix+shift+l</kbd></td><td>swap with the pane in that direction</td></tr>
+        <tr><td class="k"><kbd>prefix+z</kbd></td><td>zoom: the pane fills the tab; again to unzoom</td></tr>
+        <tr><td class="k"><kbd>prefix+r</kbd></td><td>resize mode &mdash; see below</td></tr>
+        <tr><td class="k"><kbd>prefix+x</kbd></td><td>close the pane</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+p</kbd></td><td>rename the pane <em>(shown on its border)</em></td></tr>
+        <tr><td class="k"><kbd>prefix+[</kbd></td><td>copy mode &mdash; see below</td></tr>
+        <tr><td class="k"><kbd>prefix+e</kbd></td><td>open the pane's scrollback in <code>$EDITOR</code></td></tr>
+        <tr><td class="k"><kbd>pageup</kbd> <span class="or">/</span> <kbd>pagedown</kbd></td><td>page through a shell pane's history <em>(a full-screen app gets the key instead)</em></td></tr>
+    </table>
+    <h3>Resize mode <kbd>prefix+r</kbd></h3>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td><td>move the split that way <em>(arrows too)</em>; keep pressing</td></tr>
+        <tr><td class="k"><kbd>enter</kbd> <span class="or">/</span> <kbd>esc</kbd></td><td>done</td></tr>
+    </table>
+    <p class="note">
+        <code>resize_pane_left</code> &hellip; <code>_right</code> are unset: bind them, e.g. to
+        <code>ctrl+shift+alt+left</code>, for one-keystroke tmux-style resizing. <code>last_pane</code> is unset too.
+    </p>
+</section>
+
+<section>
+    <h2>Tabs</h2>
+    <table>
+        <tr><td class="k"><kbd>prefix+c</kbd></td><td>new tab <em>(asks for a name; <code>prompt_new_tab_name = false</code> skips that)</em></td></tr>
+        <tr><td class="k"><kbd>prefix+n</kbd> <span class="or">/</span> <kbd>prefix+p</kbd></td><td>next / previous tab</td></tr>
+        <tr><td class="k"><kbd>prefix+1..9</kbd></td><td>jump to tab 1&ndash;9</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+t</kbd></td><td>rename the tab</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+x</kbd></td><td>close the tab <em>(closing the last one closes the workspace)</em></td></tr>
+    </table>
+    <p class="note">
+        <code>move_tab_previous</code> / <code>move_tab_next</code> are unset; <code>alt+shift+left</code> /
+        <code>alt+shift+right</code> is the suggested pair.
+    </p>
+</section>
+
+<section>
+    <h2>Workspaces</h2>
+    <table>
+        <tr><td class="k"><kbd>prefix+w</kbd></td><td><strong>navigate mode</strong>: pick a workspace or pane from the sidebar</td></tr>
+        <tr><td class="k"><kbd>prefix+g</kbd></td><td><strong>goto</strong>: fuzzy-find any workspace or agent, filter by state</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+n</kbd></td><td>new workspace</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+w</kbd></td><td>rename the workspace</td></tr>
+        <tr><td class="k"><kbd>prefix+shift+d</kbd></td><td>close the workspace <em>(asks first; <code>confirm_close = false</code> to skip)</em></td></tr>
+        <tr><td class="k"><kbd>prefix+shift+g</kbd></td><td>new git worktree, opened as a workspace grouped under this one</td></tr>
+    </table>
+    <p class="note">
+        Unset but bindable: <code>previous_workspace</code> / <code>next_workspace</code>,
+        <code>switch_workspace = "prefix+shift+1..9"</code>, <code>open_worktree</code>, <code>remove_worktree</code>,
+        <code>previous_agent</code> / <code>next_agent</code>, <code>focus_agent = "prefix+alt+1..9"</code>.
+    </p>
+</section>
+
+<section>
+    <h2>Navigate mode <kbd>prefix+w</kbd></h2>
+    <p class="note">The sidebar takes the keyboard. Plain keys, no prefix, until you leave.</p>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>up</kbd> <span class="or">/</span> <kbd>down</kbd></td><td>move through the workspace list</td></tr>
+        <tr><td class="k"><kbd>enter</kbd></td><td>open the highlighted workspace and leave</td></tr>
+        <tr><td class="k"><kbd>1..9</kbd></td><td>open workspace 1&ndash;9 and leave</td></tr>
+        <tr><td class="k"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td><td>focus the pane left / down / up / right <em>(<kbd>left</kbd> <kbd>right</kbd> always work)</em></td></tr>
+        <tr><td class="k"><kbd>tab</kbd> <span class="or">/</span> <kbd>shift+tab</kbd></td><td>cycle panes</td></tr>
+        <tr><td class="k"><kbd>esc</kbd></td><td>back to the terminal</td></tr>
+    </table>
+    <p class="note">
+        These are the <code>navigate_*</code> keys, configured separately from <code>focus_pane_*</code>, and they may be
+        plain letters because they only apply while navigate mode is open.
+    </p>
+</section>
+
+<section>
+    <h2>Goto <kbd>prefix+g</kbd></h2>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>j</kbd> <span class="or">/</span> <kbd>k</kbd></td><td>down / up <em>(arrows too)</em></td></tr>
+        <tr><td class="k"><kbd>enter</kbd></td><td>go there</td></tr>
+        <tr><td class="k"><kbd>/</kbd></td><td>type to search; <kbd>ctrl+n</kbd> <kbd>ctrl+p</kbd> move while typing, <kbd>esc</kbd> leaves the search box</td></tr>
+        <tr><td class="k"><kbd>b</kbd> <kbd>w</kbd> <kbd>i</kbd> <kbd>d</kbd></td><td>show only blocked / working / idle / done agents</td></tr>
+        <tr><td class="k"><kbd>a</kbd></td><td>show all again <em>(<kbd>backspace</kbd> also drops the filter)</em></td></tr>
+        <tr><td class="k"><kbd>space</kbd></td><td>collapse or expand a workspace's agents</td></tr>
+        <tr><td class="k"><kbd>ctrl+d</kbd> <span class="or">/</span> <kbd>ctrl+u</kbd></td><td>half a page down / up</td></tr>
+        <tr><td class="k"><kbd>home</kbd> <span class="or">/</span> <kbd>end</kbd></td><td>first / last row <em>(<kbd>G</kbd> is last too)</em></td></tr>
+        <tr><td class="k"><kbd>esc</kbd></td><td>close</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Copy mode <kbd>prefix+[</kbd></h2>
+    <p class="note">vim motions over the pane and its history. Output stays live underneath.</p>
+    <table class="narrow-keys">
+        <tr><td class="k"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td><td>move the cursor <em>(arrows too)</em></td></tr>
+        <tr><td class="k"><kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd></td><td>next word / previous word / word end</td></tr>
+        <tr><td class="k"><kbd>W</kbd> <kbd>B</kbd> <kbd>E</kbd></td><td>same, over whitespace-delimited WORDs</td></tr>
+        <tr><td class="k"><kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd></td><td>line start / first non-blank / line end <em>(<kbd>home</kbd> <kbd>end</kbd>)</em></td></tr>
+        <tr><td class="k"><kbd>{</kbd> <span class="or">/</span> <kbd>}</kbd></td><td>previous / next paragraph</td></tr>
+        <tr><td class="k"><kbd>g</kbd> <span class="or">/</span> <kbd>G</kbd></td><td>top of history / back to the bottom</td></tr>
+        <tr><td class="k"><kbd>ctrl+f</kbd> <span class="or">/</span> <kbd>pageup</kbd> <kbd>pagedown</kbd></td><td>a page <em>(<kbd>ctrl+b</kbd> is the prefix, so it opens prefix mode instead)</em></td></tr>
+        <tr><td class="k"><kbd>ctrl+d</kbd> <span class="or">/</span> <kbd>ctrl+u</kbd></td><td>half a page down / up</td></tr>
+        <tr><td class="k"><kbd>/</kbd> <span class="or">/</span> <kbd>?</kbd></td><td>search forward / backward; <kbd>enter</kbd> runs it, <kbd>ctrl+u</kbd> clears, <kbd>esc</kbd> cancels</td></tr>
+        <tr><td class="k"><kbd>n</kbd> <span class="or">/</span> <kbd>N</kbd></td><td>next match / previous match <em>(case-insensitive unless the query has a capital)</em></td></tr>
+        <tr><td class="k"><kbd>v</kbd> <span class="or">/</span> <kbd>space</kbd></td><td>start selecting from the cursor</td></tr>
+        <tr><td class="k"><kbd>V</kbd></td><td>select the whole line</td></tr>
+        <tr><td class="k"><kbd>y</kbd> <span class="or">/</span> <kbd>enter</kbd></td><td><strong>copy</strong> to the clipboard and leave</td></tr>
+        <tr><td class="k"><kbd>q</kbd> <span class="or">/</span> <kbd>esc</kbd></td><td>leave without copying <em>(<kbd>esc</kbd> first clears a selection or search)</em></td></tr>
+    </table>
+    <p class="note">You rarely need this: dragging with the mouse copies on release, and a double-click copies the word under it.</p>
+</section>
+
+<section>
+    <h2>Mouse</h2>
+    <table class="narrow-keys">
+        <tr><td class="k">click</td><td>focus a pane, tab, workspace or agent</td></tr>
+        <tr><td class="k">drag a border</td><td>resize the split</td></tr>
+        <tr><td class="k">drag text</td><td>select and copy <em>(<code>copy_on_select = false</code> keeps it until <kbd>ctrl+c</kbd>)</em></td></tr>
+        <tr><td class="k">double-click</td><td>copy the word under the pointer</td></tr>
+        <tr><td class="k">ctrl+click</td><td>open a link or URL in the pane</td></tr>
+        <tr><td class="k">wheel</td><td>scroll the pane's history, 3 lines a notch</td></tr>
+        <tr><td class="k">right-click pane</td><td>Rename pane &middot; Swap with focused pane &middot; Split right &middot; Split down &middot; Zoom &middot; Send right-clicks to pane &middot; Close pane</td></tr>
+        <tr><td class="k">right-click tab</td><td>New tab &middot; Rename &middot; Close</td></tr>
+        <tr><td class="k">right-click workspace</td><td>Rename &middot; Close &middot; New worktree &middot; Open worktree&hellip;</td></tr>
+        <tr><td class="k">herdr button</td><td>the menu in the sidebar: Settings &middot; Keybinds &middot; Reload config &middot; Detach</td></tr>
+    </table>
+    <p class="note">
+        <code>ui.mouse_capture = false</code> hands the mouse back to the terminal, so cmd-click and
+        terminal-native selection work again. Apps like lazygit still get the mouse when they ask for it.
+    </p>
+</section>
+
+<section>
+    <h2>Agent states</h2>
+    <p class="note">Each agent row in the sidebar carries a dot. The colour is the state; workspaces roll up their agents' states.</p>
+    <table class="narrow-keys">
+        <tr><td class="k">&#9679; red</td><td><strong>blocked</strong> &mdash; waiting for an approval, answer or decision</td></tr>
+        <tr><td class="k">&#9679; yellow</td><td><strong>working</strong></td></tr>
+        <tr><td class="k">&#9679; teal</td><td><strong>done</strong> &mdash; finished, and you have not looked at it yet</td></tr>
+        <tr><td class="k">&#9675; green</td><td><strong>idle</strong> &mdash; ready for input, and seen</td></tr>
+        <tr><td class="k">&middot; grey</td><td><strong>unknown</strong> &mdash; something is there, but herdr cannot classify it</td></tr>
+    </table>
+    <p class="note">
+        <code>status_indicators = "symbols"</code> swaps the dots for &times; &#9680; &#10003; &#9675; &middot; so the states
+        differ by shape. Focusing the tab is what turns <em>done</em> into <em>idle</em>; reading it from the CLI does not.
+    </p>
+    <table class="wide-keys">
+        <tr><td class="k"><code>[ui.toast] delivery</code></td><td><code>off</code>, <code>herdr</code> (in-app), <code>terminal</code>, or <code>system</code> notifications on state changes</td></tr>
+        <tr><td class="k"><code>[ui.sound] enabled</code></td><td>play a sound when a background agent finishes or blocks</td></tr>
+        <tr><td class="k"><code>herdr integration install</code> <em>agent</em></td><td>hook an agent's own lifecycle events for exact states: <code>claude</code>, <code>codex</code>, <code>pi</code>, <code>opencode</code>&hellip;</td></tr>
+        <tr><td class="k"><code>herdr integration status</code></td><td>what is installed <em>(<code>--outdated-only</code>)</em></td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Persistence</h2>
+    <table class="narrow-keys">
+        <tr><td class="k">detach</td><td>the server, shells and agents keep running; <code>herdr</code> reattaches with everything live</td></tr>
+        <tr><td class="k">server restart</td><td>layout, cwd and focus come back as fresh shells; processes do not</td></tr>
+        <tr><td class="k"><code>[session]</code></td><td><code>resume_agents_on_restore = true</code> restarts agents with their own <code>--resume</code> via installed integrations</td></tr>
+        <tr><td class="k"><code>[experimental]</code></td><td><code>pane_history = true</code> replays recent screen contents after a restart; off because it stores output on disk</td></tr>
+        <tr><td class="k">update</td><td><code>herdr update --handoff</code> hands live panes to the new server instead of restarting</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>CLI: layout</h2>
+    <p class="note">
+        Every command speaks to the running server over its socket and prints JSON. Run a group bare
+        (<code>herdr pane</code>) for its subcommands. IDs are <code>w1</code>, <code>w1:t1</code>, <code>w1:p1</code>.
+    </p>
+    <table class="wide-keys">
+        <tr><td class="k"><code>workspace list</code></td><td>also <code>get</code>, <code>focus</code>, <code>rename</code>, <code>close</code></td></tr>
+        <tr><td class="k"><code>workspace create --cwd</code> <em>d</em> <code>--label</code> <em>n</em></td><td>new workspace with its first tab and pane; add <code>--focus</code> to switch to it</td></tr>
+        <tr><td class="k"><code>tab create</code> <em>[--workspace w1]</em></td><td>new tab; <code>list</code>, <code>focus</code>, <code>rename</code>, <code>close</code> too</td></tr>
+        <tr><td class="k"><code>pane split --current --direction right</code></td><td>split the calling pane; <code>down</code>, <code>--cwd</code>, <code>--ratio</code>, <code>--no-focus</code></td></tr>
+        <tr><td class="k"><code>pane list</code> <span class="or">/</span> <code>pane current --current</code></td><td>panes in a workspace / the calling pane</td></tr>
+        <tr><td class="k"><code>pane zoom</code> <em>id</em> <code>--on</code></td><td>or <code>--off</code>, <code>--toggle</code></td></tr>
+        <tr><td class="k"><code>pane focus --direction left</code></td><td>also <code>resize</code>, <code>swap</code>, <code>neighbor</code>, <code>layout</code></td></tr>
+        <tr><td class="k"><code>pane move</code> <em>id</em> <code>--new-tab</code></td><td>or <code>--new-workspace</code>, or <code>--tab w1:t2 --split right</code></td></tr>
+        <tr><td class="k"><code>pane rename</code> <em>id label</em> <span class="or">/</span> <code>pane close</code> <em>id</em></td><td></td></tr>
+        <tr><td class="k"><code>worktree create --branch</code> <em>b</em></td><td>git worktree under <code>~/.herdr/worktrees</code>, opened as a workspace; <code>open</code>, <code>remove</code>, <code>list</code></td></tr>
+    </table>
+    <p class="note">
+        Inside a pane, <code>--current</code> means the calling pane. <code>HERDR_ENV=1</code>,
+        <code>HERDR_PANE_ID</code>, <code>HERDR_TAB_ID</code> and <code>HERDR_WORKSPACE_ID</code> are set in every managed shell.
+    </p>
+</section>
+
+<section>
+    <h2>CLI: terminals</h2>
+    <table class="wide-keys">
+        <tr><td class="k"><code>pane run</code> <em>id</em> <code>"just test"</code></td><td>type a command and press Enter, atomically</td></tr>
+        <tr><td class="k"><code>pane send-text</code> <em>id text</em></td><td>type without Enter</td></tr>
+        <tr><td class="k"><code>pane send-keys</code> <em>id</em> <code>ctrl+c esc enter</code></td><td>logical keys, validated before anything is sent</td></tr>
+        <tr><td class="k"><code>pane read</code> <em>id</em> <code>--lines 120</code></td><td>the last rows; <code>--ansi</code> keeps colours</td></tr>
+        <tr><td class="k"><code>--source recent-unwrapped</code></td><td>soft wraps joined &mdash; best for logs; <code>visible</code> = the screen, <code>recent</code> = wrapped, <code>detection</code> = what the agent detector sees</td></tr>
+        <tr><td class="k"><code>pane wait-output</code> <em>id</em> <code>--match "ok"</code></td><td>block until the text appears; <code>--regex</code>, <code>--timeout</code> <em>ms</em></td></tr>
+        <tr><td class="k"><code>terminal attach</code> <em>id</em></td><td>raw attach to one pane; <kbd>ctrl+b</kbd> <kbd>q</kbd> detaches</td></tr>
+        <tr><td class="k"><code>notification show</code> <em>title</em></td><td><code>--body</code>, <code>--sound done|request</code>; uses the toast delivery</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>CLI: agents</h2>
+    <p class="note">Pane commands drive a terminal; agent commands drive the agent herdr has recognised in it, by pane ID or by a name you gave it.</p>
+    <table class="wide-keys">
+        <tr><td class="k"><code>agent list</code> <span class="or">/</span> <code>agent get</code> <em>t</em></td><td>who is running where, and in what state</td></tr>
+        <tr><td class="k"><code>agent start</code> <em>name</em> <code>--kind claude --pane</code> <em>id</em></td><td>launch in a pane sitting at a shell prompt; returns once it is ready. Native args go after <code>--</code></td></tr>
+        <tr><td class="k"><code>agent prompt</code> <em>t</em> <code>"&hellip;" --wait</code></td><td>send a prompt and wait until idle, done or blocked; <code>--timeout</code> <em>ms</em></td></tr>
+        <tr><td class="k"><code>agent wait</code> <em>t</em> <code>--until blocked</code></td><td>wait for a state <em>(default: idle, done or blocked)</em></td></tr>
+        <tr><td class="k"><code>agent read</code> <em>t</em> <code>--lines 120</code></td><td>same sources as <code>pane read</code></td></tr>
+        <tr><td class="k"><code>agent send-keys</code> <em>t</em> <code>esc</code></td><td>answer a dialog, interrupt, etc.</td></tr>
+        <tr><td class="k"><code>agent focus</code> <span class="or">/</span> <code>agent rename</code> <span class="or">/</span> <code>agent attach</code></td><td>show it, name it, or take its terminal over</td></tr>
+        <tr><td class="k"><code>agent explain</code> <em>t</em></td><td>why the detector thinks what it thinks</td></tr>
+    </table>
+    <p class="note">
+        A prompt to a <em>blocked</em> agent is refused as <code>agent_blocked</code>: read the screen and answer the
+        dialog first. Kinds: <code>claude</code>, <code>codex</code>, <code>gemini</code>, <code>pi</code>, <code>opencode</code>,
+        <code>cursor</code>, <code>copilot</code>, <code>droid</code>, <code>amp</code> and more.
+    </p>
+</section>
+
+<section>
+    <h2>Coming from tmux</h2>
+    <table>
+        <tr><td class="k"><code>C-b d</code></td><td><kbd>prefix+q</kbd> detach</td></tr>
+        <tr><td class="k"><code>C-b %</code> <span class="or">/</span> <code>C-b "</code></td><td><kbd>prefix+v</kbd> / <kbd>prefix+minus</kbd> split</td></tr>
+        <tr><td class="k"><code>C-b o</code>, arrows</td><td><kbd>prefix+tab</kbd>, <kbd>prefix+h</kbd> <kbd>prefix+j</kbd> <kbd>prefix+k</kbd> <kbd>prefix+l</kbd></td></tr>
+        <tr><td class="k"><code>C-b {</code> <span class="or">/</span> <code>C-b }</code></td><td><kbd>prefix+shift+h</kbd> &hellip; <kbd>prefix+shift+l</kbd> swap by direction</td></tr>
+        <tr><td class="k"><code>C-b c</code> <code>n</code> <code>p</code> <code>x</code> <code>z</code> <code>[</code> <code>?</code></td><td>the same keys</td></tr>
+        <tr><td class="k"><code>C-b 0..9</code></td><td><kbd>prefix+1..9</kbd> &mdash; tabs count from 1</td></tr>
+        <tr><td class="k"><code>C-b ,</code> <span class="or">/</span> <code>C-b &amp;</code></td><td><kbd>prefix+shift+t</kbd> rename tab / <kbd>prefix+shift+x</kbd> close tab</td></tr>
+        <tr><td class="k"><code>C-b $</code></td><td><kbd>prefix+shift+w</kbd> rename workspace</td></tr>
+        <tr><td class="k"><code>C-b s</code> <span class="or">/</span> <code>C-b w</code></td><td><kbd>prefix+w</kbd> or <kbd>prefix+g</kbd></td></tr>
+        <tr><td class="k"><code>C-b ]</code></td><td>none: copy mode puts text on the system clipboard, so paste with the terminal</td></tr>
+        <tr><td class="k"><code>C-b :</code></td><td>none: there is no command prompt. Run <code>herdr &hellip;</code> in any pane instead</td></tr>
+        <tr><td class="k"><code>tmux new -s</code> <em>n</em></td><td><code>herdr --session</code> <em>n</em> &mdash; but reach for a workspace first</td></tr>
+        <tr><td class="k"><code>tmux ls</code> <span class="or">/</span> <code>attach</code></td><td><code>herdr session list</code> / <code>herdr session attach</code> <em>n</em></td></tr>
+        <tr><td class="k"><code>tmux kill-server</code></td><td><code>herdr server stop</code></td></tr>
+        <tr><td class="k"><code>send-keys</code> <span class="or">/</span> <code>capture-pane -p</code></td><td><code>herdr pane run</code> / <code>herdr pane read</code></td></tr>
+        <tr><td class="k"><code>split-window</code> <span class="or">/</span> <code>resize-pane</code></td><td><code>herdr pane split</code> / <code>herdr pane resize</code></td></tr>
+        <tr><td class="k"><code>~/.tmux.conf</code></td><td><code>~/.config/herdr/config.toml</code>; reload with <kbd>prefix+shift+r</kbd></td></tr>
+    </table>
+    <p class="note">
+        Mental model: tmux <em>session</em> &rarr; herdr <em>workspace</em>, <em>window</em> &rarr; <em>tab</em>.
+        herdr's own <em>sessions</em> are whole separate servers; most people never need a second one.
+    </p>
+</section>
+
+<section>
+    <h2>Configuring keys</h2>
+    <p class="note"><code>~/.config/herdr/config.toml</code>, <code>[keys]</code> table. Reload with <kbd>prefix+shift+r</kbd>.</p>
+    <pre class="code">[keys]
+prefix = "ctrl+space"
+split_horizontal = ["prefix+minus", "alt+enter"]
+switch_tab = ["prefix+1..9", "alt+1..9"]
+resize_pane_left = "ctrl+shift+alt+left"
+navigate_workspace_down = "j"
+
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+width = "80%"
+height = "80%"
+description = "lazygit"</pre>
+    <table class="wide-keys">
+        <tr><td class="k"><code>"prefix+n"</code></td><td>needs the prefix first</td></tr>
+        <tr><td class="k"><code>"ctrl+alt+n"</code></td><td>direct chord, no prefix. <code>ctrl+alt</code> is the family terminals leave alone</td></tr>
+        <tr><td class="k"><code>[&hellip;, &hellip;]</code></td><td>several chords for one action</td></tr>
+        <tr><td class="k"><code>"prefix+1..9"</code></td><td>an indexed range</td></tr>
+        <tr><td class="k"><code>minus comma plus backtick</code></td><td>named punctuation; <code>[</code> and <code>?</code> can be written literally</td></tr>
+        <tr><td class="k"><code>""</code></td><td>unbinds an action</td></tr>
+        <tr><td class="k"><code>type</code></td><td><code>popup</code> floats over the layout, <code>pane</code> is a temporary zoomed pane, <code>shell</code> runs detached, <code>plugin_action</code> runs a plugin action</td></tr>
+    </table>
+    <p class="note">
+        A plain letter as a direct binding would swallow your typing, so herdr only allows those for the
+        <code>navigate_*</code> keys. <code>herdr config check</code> reports conflicts and typos.
+    </p>
+</section>
+
+<section>
+    <h2>Where things live</h2>
+    <table class="narrow-keys">
+        <tr><td class="k">config</td><td><code>~/.config/herdr/config.toml</code> <em>(or <code>$HERDR_CONFIG_PATH</code>)</em></td></tr>
+        <tr><td class="k">logs</td><td><code>herdr.log</code>, <code>herdr-client.log</code>, <code>herdr-server.log</code> beside it; <code>HERDR_LOG=herdr=debug</code></td></tr>
+        <tr><td class="k">state</td><td><code>session.json</code> beside it: the layout that restores after a restart</td></tr>
+        <tr><td class="k">worktrees</td><td><code>~/.herdr/worktrees/</code><em>repo</em><code>/</code><em>branch</em></td></tr>
+        <tr><td class="k">session</td><td><code>HERDR_SESSION=</code><em>name</em> points CLI commands at a named session</td></tr>
+        <tr><td class="k">exit codes</td><td><code>1</code> server error, as JSON on stderr; <code>2</code> usage error</td></tr>
+    </table>
+</section>
+
+</div>
+
+<p class="colophon">
+    Bindings taken from herdr's built-in defaults and the mode handlers in the 0.8 source, and checked back
+    against them. Custom <code>[[keys.command]]</code> entries and plugin actions show up under <kbd>prefix+?</kbd> in the app.
+</p>
+
+<script src="../assets/filter.js"></script>
+</body>
+</html>
