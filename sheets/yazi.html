@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yazi Cheat Sheet</title>
+<meta name="description" content="A printable guide to Yazi keyboard shortcuts and configuration.">
+<link rel="stylesheet" href="../assets/cheatsheet.css">
+</head>
+<body>
+
+<header class="masthead">
+    <h1>Yazi</h1>
+    <p class="tagline">Terminal file manager shortcuts adapted from <a href="https://ricoberger.de/cheat-sheets/yazi/">Rico Berger’s Yazi sheet</a>. Capitals use Shift. Press adjacent keys in sequence.</p>
+    <div class="toolbar">
+        <input type="search" id="filter" placeholder="Filter commands&hellip; (press /)" aria-label="Filter commands">
+        <span class="count" id="count"></span>
+        <button class="btn" onclick="window.print()">Print</button>
+        <a class="btn" href="../index.html">All sheets</a>
+    </div>
+</header>
+
+<p class="no-results" id="noresults">No commands match that filter.</p>
+
+<div class="sheet" id="sheet">
+
+<section>
+    <h2>Navigation</h2>
+    <table>
+        <tr><td class="k"><kbd>k</kbd> or <kbd>Up</kbd></td><td>Previous entry</td></tr>
+        <tr><td class="k"><kbd>j</kbd> or <kbd>Down</kbd></td><td>Next entry</td></tr>
+        <tr><td class="k"><kbd>l</kbd> or <kbd>Right</kbd></td><td>Enter folder</td></tr>
+        <tr><td class="k"><kbd>h</kbd> or <kbd>Left</kbd></td><td>Parent folder</td></tr>
+        <tr><td class="k"><kbd>K</kbd></td><td>Preview up five units</td></tr>
+        <tr><td class="k"><kbd>J</kbd></td><td>Preview down five units</td></tr>
+        <tr><td class="k"><kbd>gg</kbd></td><td>First entry</td></tr>
+        <tr><td class="k"><kbd>G</kbd></td><td>Last entry</td></tr>
+        <tr><td class="k"><kbd>z</kbd></td><td>Jump with zoxide</td></tr>
+        <tr><td class="k"><kbd>Z</kbd></td><td>Locate with fzf</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Selection</h2>
+    <table>
+        <tr><td class="k"><kbd>Space</kbd></td><td>Toggle highlighted item</td></tr>
+        <tr><td class="k"><kbd>v</kbd></td><td>Select range</td></tr>
+        <tr><td class="k"><kbd>V</kbd></td><td>Deselect range</td></tr>
+        <tr><td class="k"><kbd>Ctrl+a</kbd></td><td>Select everything</td></tr>
+        <tr><td class="k"><kbd>Ctrl+r</kbd></td><td>Invert selection</td></tr>
+        <tr><td class="k"><kbd>Esc</kbd></td><td>Clear selection</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Files</h2>
+    <table>
+        <tr><td class="k"><kbd>o</kbd> or <kbd>Enter</kbd></td><td>Open selection</td></tr>
+        <tr><td class="k"><kbd>O</kbd> or <kbd>Shift+Enter</kbd></td><td>Choose opener</td></tr>
+        <tr><td class="k"><kbd>Tab</kbd></td><td>Inspect file</td></tr>
+        <tr><td class="k"><kbd>a</kbd></td><td>Create (append / for folders)</td></tr>
+        <tr><td class="k"><kbd>r</kbd></td><td>Rename</td></tr>
+        <tr><td class="k"><kbd>.</kbd></td><td>Show or hide dotfiles</td></tr>
+        <tr><td class="k"><kbd>d</kbd></td><td>Move to bin</td></tr>
+        <tr><td class="k"><kbd>D</kbd></td><td>Delete permanently</td></tr>
+        <tr><td class="k"><kbd>;</kbd></td><td>Run shell command</td></tr>
+        <tr><td class="k"><kbd>:</kbd></td><td>Run and wait</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Clipboard and links</h2>
+    <table>
+        <tr><td class="k"><kbd>y</kbd></td><td>Copy</td></tr>
+        <tr><td class="k"><kbd>x</kbd></td><td>Cut</td></tr>
+        <tr><td class="k"><kbd>p</kbd></td><td>Paste</td></tr>
+        <tr><td class="k"><kbd>P</kbd></td><td>Paste and overwrite</td></tr>
+        <tr><td class="k"><kbd>Y</kbd> or <kbd>X</kbd></td><td>Cancel copy or cut</td></tr>
+        <tr><td class="k"><kbd>-</kbd></td><td>Absolute symlink</td></tr>
+        <tr><td class="k"><kbd>_</kbd></td><td>Relative symlink</td></tr>
+        <tr><td class="k"><kbd>Ctrl+-</kbd></td><td>Hard link</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Copy as text</h2>
+    <table>
+        <tr><td class="k"><kbd>cc</kbd></td><td>Full path</td></tr>
+        <tr><td class="k"><kbd>cd</kbd></td><td>Folder path</td></tr>
+        <tr><td class="k"><kbd>cf</kbd></td><td>Name with extension</td></tr>
+        <tr><td class="k"><kbd>cn</kbd></td><td>Name without extension</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Filter and find</h2>
+    <table>
+        <tr><td class="k"><kbd>f</kbd></td><td>Filter listing</td></tr>
+        <tr><td class="k"><kbd>/</kbd></td><td>Find forwards</td></tr>
+        <tr><td class="k"><kbd>?</kbd></td><td>Find backwards</td></tr>
+        <tr><td class="k"><kbd>n</kbd></td><td>Next match</td></tr>
+        <tr><td class="k"><kbd>N</kbd></td><td>Previous match</td></tr>
+        <tr><td class="k"><kbd>s</kbd></td><td>Filename search (fd)</td></tr>
+        <tr><td class="k"><kbd>S</kbd></td><td>Content search (ripgrep)</td></tr>
+        <tr><td class="k"><kbd>Ctrl+s</kbd></td><td>Stop search</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Sort · second option reverses order</h2>
+    <table>
+        <tr><td class="k"><kbd>,m</kbd> or <kbd>,M</kbd></td><td>Modified</td></tr>
+        <tr><td class="k"><kbd>,b</kbd> or <kbd>,B</kbd></td><td>Created</td></tr>
+        <tr><td class="k"><kbd>,e</kbd> or <kbd>,E</kbd></td><td>Extension</td></tr>
+        <tr><td class="k"><kbd>,a</kbd> or <kbd>,A</kbd></td><td>Alphabetical</td></tr>
+        <tr><td class="k"><kbd>,n</kbd> or <kbd>,N</kbd></td><td>Natural</td></tr>
+        <tr><td class="k"><kbd>,s</kbd> or <kbd>,S</kbd></td><td>Size</td></tr>
+        <tr><td class="k"><kbd>,r</kbd></td><td>Shuffle</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Tabs</h2>
+    <table>
+        <tr><td class="k"><kbd>t</kbd></td><td>New tab here</td></tr>
+        <tr><td class="k"><kbd>0–9</kbd></td><td>Choose numbered tab</td></tr>
+        <tr><td class="k"><kbd>[</kbd></td><td>Previous tab</td></tr>
+        <tr><td class="k"><kbd>]</kbd></td><td>Next tab</td></tr>
+        <tr><td class="k"><kbd>{</kbd></td><td>Swap left</td></tr>
+        <tr><td class="k"><kbd>}</kbd></td><td>Swap right</td></tr>
+        <tr><td class="k"><kbd>Ctrl+c</kbd></td><td>Close tab</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>Configuration</h2>
+    <table>
+        <tr><td class="k"><code>yazi.toml</code></td><td>Preferences</td></tr>
+        <tr><td class="k"><code>keymap.toml</code></td><td>Shortcuts</td></tr>
+        <tr><td class="k"><code>theme.toml</code></td><td>Colours</td></tr>
+    </table>
+</section>
+</div>
+
+<p class="colophon">Unix settings live in <code>~/.config/yazi/</code> and Windows settings in <code>%AppData%\yazi\config\</code>.</p>
+<script src="../assets/filter.js"></script>
+</body>
+</html>
